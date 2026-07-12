@@ -77,6 +77,54 @@
             padding-right: 15px;
         }
 
+        /* Блок подписей и печати */
+        .signature-block {
+            margin-top: 25px; /* отступ от таблицы минимум 15–20 px */
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .stamp-area {
+            width: 45%;
+            min-height: 120px;
+            border: 1px dashed #ccc; /* пунктир, чтобы было видно место под печать */
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .stamp-label {
+            font-size: 10pt;
+            color: #666;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .sign-area {
+            width: 45%;
+            min-height: 60px;
+            border: none;
+            padding: 0;
+        }
+
+        .sign-label {
+            font-size: 10pt;
+            color: #666;
+        }
+
+        .sign-line {
+            display: block;
+            width: 100%;
+            height: 1px;
+            background: #000;
+            margin: 4px 0 8px 0;
+        }
+
+        .sign-date {
+            font-size: 10pt;
+            color: #666;
+        }
+
         .footer-notes {
             margin-top: 30px;
             font-size: 10pt;
@@ -122,6 +170,22 @@
             </tr>
         </tfoot>
     </table>
+
+    <!-- Блок подписи и печати -->
+    <div class="signature-block">
+        <!-- Слева: место для печати -->
+        <div class="stamp-area">
+            <span class="stamp-label">Место для печати</span>
+            <!-- Сюда можно позже вставить картинку печати через Django-шаблон, если нужно -->
+        </div>
+
+        <!-- Справа: подпись и дата -->
+        <div class="sign-area">
+            <span class="sign-label">Ф.И.О / подпись:</span>
+            <div class="sign-line"></div>
+            <span class="sign-date">Дата:</span>
+        </div>
+    </div>
 
     <!-- Подвал (опционально) -->
     <div class="footer-notes">

@@ -1,9 +1,11 @@
 import datetime
+import os
 from django.shortcuts import render
 from django.http import HttpResponse
 from django.template.loader import render_to_string
 from weasyprint import HTML
 from .forms import InvoiceForm
+from .utils import get_pdf_save_path # Подключаем утилиту
 
 def generate_invoice_view(request):
     if request.method == 'POST':
@@ -27,16 +29,24 @@ def generate_invoice_view(request):
 
             try:
                 html = HTML(string=html_string)
-                pdf_file = html.write_pdf()
+                pdf_bytes = html.write_pdf()
             except Exception as e:
                 # В реальном проекте лучше логировать ошибку
                 return render(request, 'invoices/form.html', {
                     'form': form,
                     'error': f'Ошибка генерации PDF: {e}'
                 })
-                
-            response = HttpResponse(pdf_file, content_type='application/pdf')
-            response['Content-Disposition'] = f'attachment; filename="invoice_{data["invoice_number"]}.pdf"'
+            
+            # Получаем путь для сохранения    
+            file_path, folder_path, timestamp = get_pdf_save_path()
+            
+            # Сохраняем файл на диск
+            with open(file_path, 'wb') as f:
+                f.write(pdf_bytes)
+            
+            # Формируем ответ для скачивания пользователем    
+            response = HttpResponse(pdf_bytes, content_type='application/pdf')
+            response['Content-Disposition'] = f'attachment; filename="invoice_{timestamp}.pdf"'
             return response
     else:
         form = InvoiceForm()
