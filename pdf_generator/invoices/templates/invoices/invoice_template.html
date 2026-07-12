@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Счет на оплату</title>
+    <style>
+        /* Настройка страницы для PDF: A4, поля */
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            line-height: 1.4;
+            font-size: 12pt;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .invoice-title {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #0056b3;
+            margin: 0;
+        }
+
+        .date-row {
+            font-size: 11pt;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        .details {
+            margin-bottom: 25px;
+            font-size: 11pt;
+        }
+
+        .details p {
+            margin: 6px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 11pt;
+        }
+
+        th, td {
+            border: 1px solid #aaaaaa;
+            padding: 8px 12px;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f5f5f5;
+            color: #222;
+            text-align: left;
+        }
+
+        .total-row td {
+            text-align: right;
+            border-top: 2px solid #333;
+            padding-top: 12px;
+            font-weight: bold;
+        }
+
+        .total-label {
+            padding-right: 15px;
+        }
+
+        .footer-notes {
+            margin-top: 30px;
+            font-size: 10pt;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка документа -->
+    <div class="header">
+        <div class="invoice-title">СЧЕТ НА ОПЛАТУ № {{ invoice_number }}</div>
+        <div class="date-row">Дата: {{ date }}</div>
+    </div>
+
+    <!-- Данные сторон -->
+    <div class="details">
+        <p><strong>Исполнитель:</strong> {{ sender_name }}</p>
+        <p><strong>Заказчик:</strong> {{ client_name }}</p>
+    </div>
+
+    <!-- Таблица позиций -->
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 50%;">Наименование услуги/товара</th>
+                <th style="width: 15%; text-align: center;">Количество</th>
+                <th style="width: 15%; text-align: right;">Цена за ед., руб.</th>
+                <th style="width: 20%; text-align: right;">Итого, руб.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ item_name }}</td>
+                <td style="text-align: center;">{{ item_quantity }}</td>
+                <td style="text-align: right;">{{ item_price }} руб.</td>
+                <td style="text-align: right;">{{ total_amount }} руб.</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr class="total-row">
+                <td colspan="3" class="total-label">Всего к оплате:</td>
+                <td>{{ total_amount }} руб.</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Подвал (опционально) -->
+    <div class="footer-notes">
+        Оплата по счету производится в течение 5 рабочих дней.
+        Документ сформирован автоматически.
+    </div>
+</body>
+</html>
